@@ -1,0 +1,12 @@
+{
+  "info": { "name": "Studyflow API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000" }, { "key": "token", "value": "" }, { "key": "sessionId", "value": "" }],
+  "item": [
+    { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo Student\",\n  \"email\": \"demo@example.com\",\n  \"password\": \"demo1234\"\n}" }, "url": "{{baseUrl}}/api/auth/register" } },
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"demo@example.com\",\n  \"password\": \"demo1234\"\n}" }, "url": "{{baseUrl}}/api/auth/login" } },
+    { "name": "List sessions", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/api/sessions" } },
+    { "name": "Create session", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"subject\": \"Mathematics\",\n  \"topic\": \"Quadratic equations\",\n  \"studyDate\": \"2026-12-21\",\n  \"duration\": 45,\n  \"reminderTime\": \"17:30\"\n}" }, "url": "{{baseUrl}}/api/sessions" } },
+    { "name": "Update session", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"Completed\"\n}" }, "url": "{{baseUrl}}/api/sessions/{{sessionId}}" } },
+    { "name": "Delete session", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/api/sessions/{{sessionId}}" } }
+  ]
+}
